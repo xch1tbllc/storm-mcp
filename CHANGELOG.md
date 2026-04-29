@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-04-28
+
+### Fixed
+- `npm test` now runs on Node 20 and Node 22. The previous form (`node --test test/`) walked the directory on Node 20 but raised `MODULE_NOT_FOUND` on Node 22; switched to a shell-glob form (`node --test test/*.test.mjs`) that resolves identically on both.
+
 ## [0.1.0] - 2026-04-28
 
 ### Added
@@ -24,5 +29,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Pass-through of Storm's `HTTP 429 / Retry-After: 1` rate-limit signal to the LLM as a structured tool-result error.
 - Node 20+ ESM, MIT licensed.
 
-[Unreleased]: https://github.com/lsudduth/storm-mcp/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/lsudduth/storm-mcp/releases/tag/v0.1.0
+[Unreleased]: https://github.com/xch1tbllc/storm-mcp/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/xch1tbllc/storm-mcp/releases/tag/v0.1.1
+[0.1.0]: https://github.com/xch1tbllc/storm-mcp/releases/tag/v0.1.0

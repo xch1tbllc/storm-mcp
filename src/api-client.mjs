@@ -43,7 +43,7 @@
 
 const DEFAULT_API_BASE = "https://eyewallmarkets.com/api/v1";
 const DEFAULT_TIMEOUT_MS = 15000;
-const USER_AGENT = "storm-mcp/0.1.0";
+const USER_AGENT = "storm-mcp/0.1.1";
 
 export class ApiError extends Error {
   constructor(message, { status = 0, code = "unknown", retryAfterMs = null, body = null } = {}) {

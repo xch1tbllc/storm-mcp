@@ -1,6 +1,6 @@
 {
   "name": "@eyewallmarkets/storm-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for the Storm prediction-market intelligence API (Eyewall Markets). Exposes events, spreads, venues, and the api-channel alert inbox to LLM agents.",
   "type": "module",
   "bin": {
