@@ -32,13 +32,13 @@
     "storm",
     "eyewall-markets"
   ],
-  "homepage": "https://eyewallmarkets.com",
+  "homepage": "https://github.com/xch1tbllc/storm-mcp",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lsudduth/storm-mcp.git"
+    "url": "git+https://github.com/xch1tbllc/storm-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/lsudduth/storm-mcp/issues"
+    "url": "https://github.com/xch1tbllc/storm-mcp/issues"
   },
   "license": "MIT",
   "author": "XCH1TB, LLC (Eyewall Markets)"
