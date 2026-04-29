@@ -1,0 +1,101 @@
+name: Bug report
+description: Report a defect in storm-mcp.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. Please fill in as much of the form as you can.
+
+        **Do not paste your `STORM_API_KEY` anywhere in this issue.** Redact it as `stk_...` if it appears in logs or config snippets.
+
+  - type: input
+    id: storm_mcp_version
+    attributes:
+      label: storm-mcp version
+      description: Output of `npx @eyewallmarkets/storm-mcp --version`, or the version pinned in your config.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: node_version
+    attributes:
+      label: Node version
+      description: Output of `node --version`.
+      placeholder: "v20.11.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mcp_host
+    attributes:
+      label: MCP host
+      description: Which client is launching storm-mcp?
+      options:
+        - Claude Desktop
+        - Claude Code
+        - Cursor
+        - Zed
+        - Other (describe in repro steps)
+    validations:
+      required: true
+
+  - type: input
+    id: api_base
+    attributes:
+      label: STORM_API_BASE
+      description: The value of the `STORM_API_BASE` env var, or "(default)" if unset.
+      placeholder: "(default)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Minimal steps that reliably trigger the bug. Include the exact prompt, if any.
+      placeholder: |
+        1. Configure storm-mcp in Claude Desktop with ...
+        2. Ask the assistant: "..."
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the full error text the LLM saw, and any stderr from the server if you can reach it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Relevant env vars
+      description: |
+        List any `STORM_*` env vars you have set, with values. **Redact `STORM_API_KEY` as `stk_...`.**
+      render: shell
+      placeholder: |
+        STORM_API_KEY=stk_...
+        STORM_HTTP_TIMEOUT=15000
+        STORM_MCP_LOG_LEVEL=debug
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Logs, screenshots, transcripts, hypotheses.
+    validations:
+      required: false

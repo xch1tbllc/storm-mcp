@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "storm": {
+      "command": "npx",
+      "args": ["-y", "@eyewallmarkets/storm-mcp"],
+      "env": {
+        "STORM_API_KEY": "stk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    }
+  }
+}

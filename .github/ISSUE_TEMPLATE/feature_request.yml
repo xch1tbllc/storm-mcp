@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose a new tool, argument, or behaviour for storm-mcp.
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        storm-mcp is a thin bridge over the Storm REST API. New capabilities usually require either a new `/api/v1/*` endpoint upstream or a re-shaping of an existing one. Please describe the use case before the implementation so we can decide where the change belongs.
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: What are you trying to do? What does the LLM need to see that it can't see today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: |
+        The concrete change you'd like. New tool name + args, or new argument on an existing tool, or new env var, etc.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways you've thought about solving this, and why they're worse.
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Prior art, links, sketches.
+    validations:
+      required: false
