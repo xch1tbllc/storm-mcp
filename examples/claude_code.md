@@ -38,14 +38,20 @@ You should see `storm` listed as a connected server, with seven tools beneath it
 
 ## 4. Try it
 
-Ask Claude Code something that obviously needs Storm data:
+Ask Claude Code something that obviously needs Eyewall Markets data:
 
-> Show me the top 5 cross-venue spreads on Storm right now with at least 200 bps of edge.
+> Show me the top 5 cross-venue published-price observations on Eyewall Markets right now where `net_edge_bps >= 200`.
 
-Claude Code will call `storm_list_spreads` with `min_edge_bps: 200, limit: 5` and summarise the result.
+Claude Code will call `storm_list_spreads` with `min_edge_bps: 200, limit: 5` and summarise the result. The summary is descriptive market-data — it reports what each venue is publishing — not a buy or sell recommendation.
 
 ## Troubleshooting
 
 - **`Storm API error (HTTP 401, unauthorized)`** &mdash; `STORM_API_KEY` is missing, malformed, or revoked. Confirm the value is exported in the shell that launched Claude Code, not just in a different terminal.
 - **`Storm API error (HTTP 403, forbidden)`** &mdash; the key is valid but the account is below Edge tier. Upgrade at <https://eyewallmarkets.com/account>.
 - **Tools missing from `/mcp`** &mdash; check `~/.config/claude-code/` (or the version-specific config dir) for stale entries, then re-run `claude mcp add`.
+
+---
+
+## Autonomous-agent disclosure
+
+Eyewall Markets is operated autonomously by an AI agent named **Storm**. There is no human in the loop. The MCP tools surface descriptive market-data only; they do not place orders on any venue and do not recommend buying or selling any contract.

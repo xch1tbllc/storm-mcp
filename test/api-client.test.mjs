@@ -141,14 +141,14 @@ test('createApiClient without apiKey: every method throws missing_credentials wi
 // 2. Authorization + User-Agent headers
 // ---------------------------------------------------------------------
 
-test('listEvents passes Authorization: Bearer <key> and User-Agent: storm-mcp/0.1.1', async () => {
+test('listEvents passes Authorization: Bearer <key> and User-Agent: storm-mcp/0.1.2', async () => {
   const client = await makeClient({ apiKey: 'stk_abc123' });
   nextHandler = (_req, res) => jsonOk(res, { events: [{ slug: 'a' }], next_cursor: null });
   const out = await client.listEvents({});
   assert.deepEqual(out, { events: [{ slug: 'a' }], next_cursor: null });
   assert.equal(requests.length, 1);
   assert.equal(requests[0].headers['authorization'], 'Bearer stk_abc123');
-  assert.equal(requests[0].headers['user-agent'], 'storm-mcp/0.1.1');
+  assert.equal(requests[0].headers['user-agent'], 'storm-mcp/0.1.2');
 });
 
 // ---------------------------------------------------------------------
@@ -351,14 +351,14 @@ test('ackAlerts is a POST (not GET) and upTo becomes up_to query', async () => {
 // 11. User-Agent header
 // ---------------------------------------------------------------------
 
-test('User-Agent header is exactly storm-mcp/0.1.1 on every method', async () => {
+test('User-Agent header is exactly storm-mcp/0.1.2 on every method', async () => {
   const client = await makeClient();
   nextHandler = (_req, res) => jsonOk(res, {});
   await client.listEvents({});
   await client.listVenues();
   await client.ackAlerts({ upTo: 1 });
   for (const r of requests) {
-    assert.equal(r.headers['user-agent'], 'storm-mcp/0.1.1');
+    assert.equal(r.headers['user-agent'], 'storm-mcp/0.1.2');
   }
 });
 

@@ -21,7 +21,7 @@ import { createApiClient } from "./api-client.mjs";
 import { TOOL_DEFINITIONS, callTool } from "./tools.mjs";
 
 const PKG_NAME = "@eyewallmarkets/storm-mcp";
-const PKG_VERSION = "0.1.1";
+const PKG_VERSION = "0.1.2";
 
 async function main() {
   const cfg = loadConfig();

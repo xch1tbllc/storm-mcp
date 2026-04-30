@@ -1,6 +1,11 @@
 // Storm MCP — tool definitions + dispatcher.
 //
-// Exposes the Storm prediction-market API (Eyewall Markets) as MCP tools.
+// Exposes the Eyewall Markets / Storm public prediction-market reference
+// dataset as MCP tools. Read-only, descriptive market-data: the canonical
+// event ontology, per-venue published prices, recent cross-venue
+// published-price differences net of venue fees, and the subscriber's own
+// notification inbox. Nothing here is a buy or sell recommendation.
+//
 // Tool names are prefixed `storm_` so they don't collide with other MCP
 // servers a user might have installed.
 //
@@ -22,7 +27,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "storm_list_events",
     description:
-      "List prediction-market events (questions/topics) tracked by Eyewall Markets / Storm across all integrated venues (Kalshi, Polymarket, etc.). Use this to discover what events exist before drilling into a specific event with storm_get_event. Supports filtering by category (e.g. 'politics', 'economics') and status (e.g. 'open', 'resolved'), and is cursor-paginated.",
+      "List canonical prediction-market events (questions/topics) tracked by Eyewall Markets / Storm across the public venues it covers (Kalshi, Polymarket, Manifold, ForecastEx, and others). Use this to discover what events exist before drilling into a specific event with storm_get_event. Supports filtering by category (e.g. 'politics', 'economics') and status (e.g. 'open', 'resolved'), and is cursor-paginated. Read-only market reference data; describes the event ontology, not a recommendation.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -51,7 +56,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "storm_get_event",
     description:
-      "Fetch a single prediction-market event by its Storm slug, including the full set of cross-venue markets attached to that event. Use after storm_list_events when you need the canonical question text, resolution criteria, and per-venue market handles. Sourced from Eyewall Markets / Storm.",
+      "Fetch a single canonical event by its Storm slug, including the full set of cross-venue markets attached to that event and each venue's currently published price. Use after storm_list_events when you need the canonical question text, resolution criteria, and per-venue market handles. Sourced from Eyewall Markets / Storm; describes the published-price observation, not a buy or sell recommendation.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -68,7 +73,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "storm_list_spreads",
     description:
-      "List currently-open cross-venue arbitrage spreads — pairs of markets on different venues whose prices imply a risk-free edge. Returns only spreads where the edge net of fees exceeds the configured floor, ordered by net_edge_bps DESC. Sourced from Eyewall Markets / Storm; this is the firehose of actionable opportunities.",
+      "List recent cross-venue published-price observations — pairs of markets on different venues that are publishing different prices for the same canonical outcome. Returns rows whose published-price difference net of each venue's posted fees clears the configured floor, ordered by net_edge_bps DESC. Sourced from Eyewall Markets / Storm. Descriptive market-data only: each row reports what each venue is publishing, not a buy or sell recommendation, and does not warrant fillable depth at any price reported.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -77,7 +82,7 @@ export const TOOL_DEFINITIONS = [
           type: "integer",
           minimum: 0,
           description:
-            "Minimum net edge in basis points (1 bp = 0.01%). E.g. 50 returns only >=0.5% net edges. Defaults to the server-side floor.",
+            "Minimum published-price difference net of venue fees, in basis points (1 bp = 0.01%). E.g. 50 returns only rows whose net_edge_bps is >= 50. Defaults to the server-side floor.",
         },
         limit: {
           type: "integer",
@@ -95,7 +100,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "storm_get_market",
     description:
-      "Fetch the canonical Storm view of a single market on a specific venue, including current bid/ask, volume, and the event it's joined to. Use when you have a venue + the venue's native market id (e.g. a Kalshi ticker or Polymarket condition id) and want Storm's normalized representation. Sourced from Eyewall Markets / Storm.",
+      "Fetch the canonical Storm view of a single market on a specific venue, including the venue's currently published bid/ask, volume, and the canonical event it's joined to. Use when you have a venue + the venue's native market id (e.g. a Kalshi ticker or Polymarket condition id) and want Storm's normalized representation. Sourced from Eyewall Markets / Storm; describes published price snapshots from the venue's public read endpoints, not a recommendation.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -117,7 +122,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "storm_list_venues",
     description:
-      "List all prediction-market venues integrated by Eyewall Markets / Storm, with their slugs, display names, and current ingestion status. Call this first when you need the venue slug to pass to storm_get_market.",
+      "List all public prediction-market venues covered by Eyewall Markets / Storm, with their slugs, display names, regulatory posture (CFTC-registered DCM, offshore, etc.), posted fee schedules, capability flags (orderbook / AMM / parimutuel), and current ingestion status. Call this first when you need the venue slug to pass to storm_get_market. Reference data only — venue eligibility for any individual user is governed by the venue and the user's local law.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -127,7 +132,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "storm_get_alerts_inbox",
     description:
-      "Poll the user's api-channel alert inbox for spread/event alerts they haven't ack'd yet. Sourced from Eyewall Markets / Storm. Pass the `next_since` returned by the previous call as `since` to get only new alerts. After processing, call storm_ack_alerts to clear them.",
+      "Poll the subscriber's api-channel notification inbox for cross-venue price-difference and event notifications that haven't been ack'd yet. Each item is a descriptive notification — it names the canonical event, the two venues, the prices each venue was publishing at the observation timestamp, and the rule that matched. Sourced from Eyewall Markets / Storm. Pass the `next_since` returned by the previous call as `since` to get only newer items. After processing, call storm_ack_alerts to advance the persistent cursor.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -143,7 +148,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "storm_ack_alerts",
     description:
-      "Acknowledge alerts up to and including a given sequence id, removing them from the api-channel inbox. Call this after the LLM/agent has processed alerts returned by storm_get_alerts_inbox; otherwise the same alerts will keep being returned. Sourced from Eyewall Markets / Storm.",
+      "Advance the persistent ack cursor to the given sequence id, removing items at or below it from the api-channel inbox. Call this after the LLM / agent has processed items returned by storm_get_alerts_inbox; otherwise the same items will keep being returned. Sourced from Eyewall Markets / Storm. The cursor is server-side and survives across MCP sessions.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
